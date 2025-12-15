@@ -1,0 +1,568 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>$Ella - Justice for Ella Cook</title>
+  <link rel="icon" type="image/png" href="/favicon.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital,wght@0,400;1,400&family=Space+Grotesk:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #f4f7ff;
+      --fg: #0f172a;
+      --muted: #4b5563;
+      --accent: #f4d35e;
+      --accent-2: #7bb5ff;
+      --card: rgba(255, 255, 255, 0.82);
+      --border: #dce7ff;
+      --glow: 0 18px 50px rgba(123, 181, 255, 0.38);
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: 'Space Grotesk', system-ui, -apple-system, sans-serif;
+      background: url('https://iryna-zarutska.com/imgs/cloud-img.jpg') top center / cover no-repeat fixed;
+      color: var(--fg);
+      line-height: 1.6;
+      min-height: 100vh;
+      position: relative;
+      overflow-x: hidden;
+    }
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(255,255,255,0.35) 0%, rgba(255,255,255,0.65) 40%, #f8fbff 90%);
+      pointer-events: none;
+      z-index: -1;
+    }
+    header {
+      padding: 48px clamp(20px, 6vw, 80px);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      position: sticky;
+      top: 0;
+      backdrop-filter: blur(16px);
+      background: rgba(255, 255, 255, 0.12);
+      z-index: 5;
+      border-bottom: 1px solid rgba(255,255,255,0.35);
+      color: #ffffff;
+    }
+    .logo {
+      font-family: 'DM Serif Display', serif;
+      letter-spacing: 0.12em;
+      font-size: 28px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-transform: uppercase;
+      color: #ffffff;
+    }
+    .logo-dot {
+      width: 12px; height: 12px; border-radius: 50%;
+      background: linear-gradient(120deg, var(--accent), var(--accent-2));
+      box-shadow: 0 0 18px rgba(247,166,0,0.6);
+    }
+    .nav { display: flex; gap: 18px; }
+    .nav a {
+      color: #ffffff;
+      text-decoration: none;
+      font-weight: 500;
+      letter-spacing: 0.02em;
+      position: relative;
+    }
+    .nav a::after {
+      content: '';
+      position: absolute; left: 0; bottom: -6px;
+      width: 100%; height: 2px;
+      background: linear-gradient(120deg, var(--accent), var(--accent-2));
+      transform: scaleX(0); transform-origin: left;
+      transition: transform 0.2s ease;
+    }
+    .nav a:hover::after { transform: scaleX(1); }
+
+    main { padding: 30px clamp(20px, 6vw, 80px) 80px; }
+    .hero {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 32px;
+      align-items: center;
+      padding: 30px 0 10px;
+      grid-template-areas:
+        "image"
+        "content"
+        "chart";
+    }
+    .hero-image {
+      position: relative;
+      border-radius: 18px;
+      border: 1px solid var(--border);
+      background: linear-gradient(145deg, rgba(123,181,255,0.3), rgba(244,211,94,0.18));
+      height: auto;
+      aspect-ratio: 1 / 1;
+      min-height: 300px;
+      overflow: hidden;
+      display: flex;
+      align-items: stretch;
+      justify-content: center;
+    }
+    .hero-content { grid-area: content; }
+    .hero-card { grid-area: chart; }
+    .hero-image { grid-area: image; }
+    @media (min-width: 900px) {
+      .hero {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        grid-template-areas:
+          "image content"
+          "chart chart";
+      }
+      .hero-image {
+        height: auto;
+        max-height: none;
+        min-height: 300px;
+        max-width: none;
+        width: 100%;
+        margin: 0 auto;
+      }
+    }
+    .hero-image img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    .hero h1 {
+      font-family: 'DM Serif Display', serif;
+      font-size: clamp(40px, 6vw, 64px);
+      line-height: 1.05;
+      margin: 0 0 16px;
+    }
+    .hero p { margin: 0 0 20px; color: var(--muted); font-size: 18px; }
+    .hero-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 20px;
+      position: relative;
+      overflow: hidden;
+    }
+    .hero-card::before {
+      content: '';
+      position: absolute; inset: -30%;
+      background: radial-gradient(circle at 20% 20%, rgba(244,211,94,0.12), transparent 45%),
+                  radial-gradient(circle at 80% 40%, rgba(123,181,255,0.18), transparent 50%);
+      z-index: 0;
+    }
+    .hero-card h2 {
+      font-family: 'DM Serif Display', serif;
+      margin: 0 0 12px; font-size: 28px;
+    }
+    .cta-row { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; justify-content: center; }
+    .cta-row.left { justify-content: flex-start; }
+    .btn {
+      display: inline-flex; align-items: center; gap: 10px;
+      padding: 14px 18px;
+      border-radius: 12px;
+      border: 1px solid transparent;
+      cursor: pointer;
+      color: #0f172a;
+      font-weight: 600;
+      letter-spacing: 0.01em;
+      background: linear-gradient(120deg, var(--accent), var(--accent-2));
+      box-shadow: var(--glow);
+      text-decoration: none;
+      transition: transform 0.15s ease, box-shadow 0.2s ease;
+      z-index: 1;
+      position: relative;
+    }
+    .btn.secondary {
+      background: transparent;
+      color: var(--fg);
+      border: 1px solid var(--border);
+      box-shadow: none;
+    }
+    .btn:hover { transform: translateY(-2px); }
+    .badge {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 6px 12px;
+      background: rgba(255, 255, 255, 0.36);
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      font-size: 13px;
+      letter-spacing: 0.03em;
+    }
+    .pill {
+      background: rgba(123,181,255,0.12);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 12px;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 14px;
+      color: var(--muted);
+    }
+    .section {
+      margin: 60px 0 0;
+      border-top: 1px solid var(--border);
+      padding-top: 42px;
+    }
+    .section h3 {
+      font-family: 'DM Serif Display', serif;
+      font-size: 30px;
+      margin: 0 0 12px;
+    }
+    .section p { margin: 0 0 20px; color: var(--muted); max-width: 720px; }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 16px;
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 16px;
+      position: relative;
+      overflow: hidden;
+    }
+    .card h4 { margin: 0 0 8px; font-size: 18px; }
+    .card p { margin: 0; color: var(--muted); }
+    .card small { color: var(--muted); letter-spacing: 0.04em; }
+
+    .timeline {
+      display: grid;
+      gap: 12px;
+    }
+    .timeline-item {
+      padding: 14px;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      background: rgba(255,255,255,0.72);
+      position: relative;
+    }
+    .timeline-item::before {
+      content: '';
+      position: absolute; left: 0; top: 0; bottom: 0; width: 4px;
+      background: linear-gradient(180deg, var(--accent), var(--accent-2));
+      border-radius: 4px 0 0 4px;
+      opacity: 0.85;
+    }
+    .timeline-item h5 { margin: 0 0 6px; font-size: 16px; }
+    .timeline-item span { color: var(--muted); font-size: 13px; }
+
+    .callout {
+      margin-top: 24px;
+      padding: 18px;
+      border-radius: 14px;
+      border: 1px dashed #dce7ff;
+      background: rgba(123,181,255,0.08);
+      color: var(--muted);
+    }
+    .footer {
+      margin: 60px 0 20px;
+      padding-top: 30px;
+      border-top: 1px solid var(--border);
+      color: var(--muted);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+      justify-content: space-between;
+      align-items: center;
+    }
+    a.inline { color: var(--fg); }
+    @media (max-width: 720px) {
+      header { position: sticky; top: 0; }
+      .nav { display: none; }
+    }
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(14px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .animate { animation: fadeUp 0.8s ease forwards; opacity: 0; }
+    .animate.delay-1 { animation-delay: 0.1s; }
+    .animate.delay-2 { animation-delay: 0.2s; }
+    .animate.delay-3 { animation-delay: 0.3s; }
+    .icon {
+      height: 20px;
+      width: 20px;
+      object-fit: contain;
+    }
+    .copy-icon {
+      width: 18px;
+      height: 18px;
+      object-fit: contain;
+    }
+    .btn .btn-label {
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      max-width: 260px;
+      display: inline-block;
+    }
+    .justice-banner {
+      margin: 12px clamp(20px, 6vw, 80px) 0;
+      padding: 12px 16px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: linear-gradient(90deg, rgba(123,181,255,0.2), rgba(244,211,94,0.25));
+      color: var(--fg);
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-align: center;
+    }
+    .ticker {
+      overflow: hidden;
+      position: relative;
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+      background: linear-gradient(90deg, rgba(123,181,255,0.18), rgba(244,211,94,0.22));
+      color: #ffffff;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+    .ticker-inner {
+      display: inline-flex;
+      align-items: center;
+      gap: 32px;
+      padding: 10px 0;
+      white-space: nowrap;
+      animation: ticker 18s linear infinite;
+    }
+    .ticker-text {
+      padding-right: 32px;
+    }
+    @keyframes ticker {
+      from { transform: translateX(0); }
+      to { transform: translateX(-50%); }
+    }
+    #dexscreener-embed {
+      position: relative;
+      width: 100%;
+      padding-bottom: 90%;
+    }
+    @media (min-width: 1400px) {
+      #dexscreener-embed { padding-bottom: 55%; }
+    }
+    #dexscreener-embed iframe {
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      top: 0;
+      left: 0;
+      border: 0;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="logo">
+      <div class="logo-dot"></div>
+      $Ella
+    </div>
+    <nav class="nav">
+      <a href="#mission">Mission</a>
+      <a href="#timeline">Ella</a>
+      <a href="#impact">Impact</a>
+      <a href="#donate">Donate</a>
+    </nav>
+  </header>
+
+  <div class="ticker" aria-label="Rolling banner">
+    <div class="ticker-inner">
+      <span class="ticker-text">$Ella - Justice For Ella Cook • $Ella - Justice For Ella Cook • $Ella - Justice For Ella Cook • </span>
+      <span class="ticker-text" aria-hidden="true">$Ella - Justice For Ella Cook • $Ella - Justice For Ella Cook • $Ella - Justice For Ella Cook • </span>
+    </div>
+  </div>
+
+  <main>
+    <section class="hero">
+      <div class="hero-image animate">
+        <img src="/ella.png" alt="Portrait of Ella Cook">
+      </div>
+      <div class="animate hero-content">
+        <div class="badge">In Loving Memory - Proud Republican - 2006-2025</div>
+        <h1>Justice for Ella Cook - a proud Republican and heaven's light we guard together.</h1>
+        <p>$Ella is a community-led memorial coin and fundraiser to honor Ella, support her family, and fund anti-violence initiatives that keep her spirit lifted.</p>
+        <div class="cta-row">
+          <button class="btn" id="copy-ca-main" type="button" data-ca="BGSw5QydvKZnzSqUeaCP5cVcUYwh8YhhYBV8dkz3C7sf">
+            <span class="btn-label">CA: BGSw5Q...3C7sf</span>
+            <img class="copy-icon" src="https://static.thenounproject.com/png/361082-200.png" alt="" aria-hidden="true">
+          </button>
+          <a class="btn secondary" href="https://x.com/i/communities/2000435347709374862">
+            <img class="icon" src="https://pngimg.com/d/x_logo_PNG18.png" alt="X logo"> Join the X Community
+          </a>
+        </div>
+      </div>
+      <div class="hero-card animate delay-2">
+        <h2>Live Token Snapshot</h2>
+        <p style="color:var(--muted)">Real-time chart and liquidity from DexScreener. All dev fee earnings will be donated.</p>
+        <div id="dexscreener-embed">
+          <iframe src="https://dexscreener.com/solana/CPPTBRRh4RM9mHe3puevbcrCuFzp2uYT7mGAmiC6Yez6?embed=1&loadChartSettings=0&trades=0&tabs=0&info=0&chartLeftToolbar=0&chartTheme=light&theme=light&chartStyle=0&chartType=usd&interval=5"></iframe>
+        </div>
+      </div>
+    </section>
+
+    <section id="mission" class="section animate delay-1">
+      <h3>Why Ella</h3>
+      <p>Ella Cook was 18, a proud Republican, and dreaming of college before a targeted attack stole her future. $Ella is a tribute: a token with purpose, directing funds to her family and the communities fighting to prevent the next tragedy.</p>
+      <div class="grid">
+        <div class="card">
+          <h4>Family Support</h4>
+          <p>Immediate relief and lasting stability for Ella's loved ones.</p>
+        </div>
+        <div class="card">
+          <h4>Justice and Awareness</h4>
+          <p>Funding advocacy and storytelling so Ella is never reduced to a statistic.</p>
+        </div>
+        <div class="card">
+          <h4>Community Grants</h4>
+          <p>Supporting College Republicans of America and GOP-aligned outreach.</p>
+        </div>
+        <div class="card">
+          <h4>Safety & Scholarships</h4>
+          <p>Scholarships and safety initiatives that keep students protected and empowered.</p>
+        </div>
+      </div>
+      <div class="callout" style="display:flex; align-items:center; gap:12px; margin-top:18px; flex-wrap:wrap;">
+        <img src="https://cdn.prod.website-files.com/6502b10e0678a817f46da7e0/65f34ca14689a5f8aa99d891_CRA_Logo.png" alt="College Republicans of America logo" style="height:26px;">
+        <div>
+          <div style="font-weight:700; color:var(--fg);">College Republicans of America</div>
+          <div style="color:var(--muted);">Ella served as Vice President of the Republicans Club; we honor her leadership and the CRA community.</div>
+        </div>
+      </div>
+    </section>
+
+    <section id="timeline" class="section animate delay-2">
+      <h3>Ella's Story</h3>
+      <div class="timeline">
+        <div class="timeline-item">
+          <h5>Rooted in Faith</h5>
+          <span>Parishioner at Cathedral Church of the Advent in Birmingham; servant-hearted and present</span>
+        </div>
+        <div class="timeline-item">
+          <h5>At Brown University</h5>
+          <span>Engaged student, ?such a light and witness? in class and community</span>
+        </div>
+        <div class="timeline-item">
+          <h5>December 2025</h5>
+          <span>Killed in the Barus & Holley building during exams; nine others injured</span>
+        </div>
+        <div class="timeline-item">
+          <h5>Community Mourning</h5>
+          <span>Vigils at Brown and Advent; family and friends honoring her grounded, generous spirit</span>
+        </div>
+        <div class="timeline-item">
+          <h5>Our Promise</h5>
+          <span>Honor her name, support her family, and fund prevention so no student is a target again</span>
+        </div>
+      </div>
+    </section>
+
+    <section id="photos" class="section animate delay-2">
+      <h3>Photos of Ella</h3>
+      <p>Moments we hold close.</p>
+      <div class="grid" style="grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));">
+        <div class="card" style="min-height:200px; display:flex; align-items:center; justify-content:center; overflow:hidden; padding:0;">
+          <img src="/ella.png" alt="Ella smiling" style="width:100%; height:100%; object-fit:cover;">
+        </div>
+        <div class="card" style="min-height:200px; display:flex; align-items:center; justify-content:center; overflow:hidden; padding:0;">
+          <img src="/ella.png" alt="Ella celebrating with friends" style="width:100%; height:100%; object-fit:cover;">
+        </div>
+      </div>
+    </section>
+
+    <section id="tribute-video" class="section animate delay-3">
+      <h3>Trump's Acknowledgement</h3>
+      <p>Donald Trump's acknowledgement of the attack and his call to stand against violence.</p>
+      <div class="callout" style="padding:0; overflow:hidden;">
+        <video controls preload="metadata" style="width:100%; display:block; background:linear-gradient(145deg, rgba(123,181,255,0.2), rgba(244,211,94,0.2));">
+          <source src="https://www.justiceforella.xyz/assets/vid_1765787016268-CxXkIIx9.mp4" type="video/mp4">
+          Your browser does not support the video tag.
+        </video>
+      </div>
+    </section>
+
+    <section id="impact" class="section animate delay-3">
+      <h3>Impact and Transparency</h3>
+      <p>Simple promise: all token fee earnings (including dev rewards) and 10% of each USD1 BONK token trade are donated.</p>
+      <div class="callout">
+        On-chain: <code>BGSw5QydvKZnzSqUeaCP5cVcUYwh8YhhYBV8dkz3C7sf</code> - Explorer: <a class="inline" href="https://dexscreener.com/solana/cpptbrrh4rm9mhe3puevbcrcufzp2uyt7mgamic6yez6">DexScreener</a>
+        <div style="margin-top:10px; display:flex; align-items:center; gap:10px; flex-wrap:wrap;">
+          <img src="https://upload.wikimedia.org/wikipedia/commons/e/ee/World_Liberty_logo_%282025%29.svg" alt="World Liberty Financial logo" style="height:22px;">
+          <span style="color:var(--fg); font-weight:600;">World Liberty Financial</span>
+          <span style="color:var(--muted);">We hope for their acknowledgement as USD1 supporters.</span>
+        </div>
+      </div>
+    </section>
+
+    <section id="donate" class="section animate delay-2">
+      <h3>Donate Now</h3>
+      <p>Your support powers Ella's memorial and keeps her story alive, honoring the Republican values she carried. Choose on-chain; GoFundMe coming soon.</p>
+      <div class="cta-row left" style="margin-bottom:12px">
+        <a class="btn secondary" aria-disabled="true">GoFundMe (Coming Soon)</a>
+        <a class="btn secondary" href="https://bonk.fun/token/BGSw5QydvKZnzSqUeaCP5cVcUYwh8YhhYBV8dkz3C7sf">Buy on Bonk</a>
+        <a class="btn secondary" href="https://x.com/i/communities/2000435347709374862">X Community</a>
+      </div>
+      <div class="callout">
+        <strong>On-chain wallet:</strong> <code>BGSw5QydvKZnzSqUeaCP5cVcUYwh8YhhYBV8dkz3C7sf</code><br/>
+        <strong>Network:</strong> Solana - <strong>Token:</strong> $Ella<br/>
+      </div>
+    </section>
+
+    <footer class="footer">
+      <div>$Ella - For Ella Cook, forever.</div>
+      <div><strong>Ticker:</strong> $Ella &nbsp;&nbsp; <strong>Token Name:</strong> Justice for Ella Cook</div>
+    </footer>
+  </main>
+  <script>
+    (function() {
+      var mainBtn = document.getElementById('copy-ca-main');
+      var ca = mainBtn ? mainBtn.getAttribute('data-ca') : null;
+
+      function copyFallback(text) {
+        var textarea = document.createElement('textarea');
+        textarea.value = text;
+        textarea.style.position = 'fixed';
+        textarea.style.top = '-1000px';
+        document.body.appendChild(textarea);
+        textarea.focus();
+        textarea.select();
+        try {
+          document.execCommand('copy');
+        } finally {
+          document.body.removeChild(textarea);
+        }
+      }
+
+      function handleCopy(btn) {
+        if (!btn || !ca) return;
+        var original = btn.innerHTML;
+        var setStatus = function(msg) {
+          btn.innerHTML = msg;
+          setTimeout(function(){ btn.innerHTML = original; }, 1400);
+        };
+
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(ca).then(function() {
+            setStatus('Copied!');
+          }).catch(function() {
+            copyFallback(ca);
+            setStatus('Copied!');
+          });
+        } else {
+          copyFallback(ca);
+          setStatus('Copied!');
+        }
+      }
+
+      if (mainBtn) mainBtn.addEventListener('click', function() { handleCopy(mainBtn); });
+    })();
+  </script>
+</body>
+</html>
